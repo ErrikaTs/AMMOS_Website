@@ -8,9 +8,10 @@
     name="description"
     content="Official Account and Personal Data Deletion portal for AMMOS by Blue Eye Luxury. Delete your account and associated data directly in the mobile app or submit a web deletion request."
   />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <!-- ====================================================================
@@ -19,11 +20,7 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
-        <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-        <span class="brand-text-group">
-          <span class="brand-wordmark">AMMOS</span>
-          <span class="brand-sub-badge">by Blue Eye Luxury</span>
-        </span>
+        <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
       </a>
 
       <button
@@ -41,11 +38,7 @@
       <nav id="primary-nav-menu" class="nav-menu" aria-label="Primary Navigation">
         <div class="nav-drawer-header">
           <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
-            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-            <span class="brand-text-group">
-              <span class="brand-wordmark">AMMOS</span>
-              <span class="brand-sub-badge">by Blue Eye Luxury</span>
-            </span>
+            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
           </a>
         </div>
         <ul class="nav-links">
@@ -188,6 +181,10 @@
                 ></textarea>
               </div>
 
+              <div class="turnstile-slot">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUT5qxZIvfYIYna" data-theme="light"></div>
+              </div>
+
               <button type="submit" class="btn btn-primary btn-full">
                 Submit Deletion Request
               </button>
@@ -251,14 +248,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <a href="index.html" class="brand-link">
-            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-            <span class="brand-text-group">
-              <span class="brand-wordmark">AMMOS</span>
-              <span class="brand-sub-badge">by Blue Eye Luxury</span>
-            </span>
+          <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
+            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
           </a>
-          <p class="footer-tagline">AMMOS &mdash; A product of Blue Eye Luxury.</p>
+          <p class="footer-tagline">A product of Blue Eye Luxury</p>
           <p class="footer-contact">
             Contact: <a href="mailto:support@ammosyachting.com">support@ammosyachting.com</a>
           </p>

@@ -120,19 +120,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     4. Mock Form Submit Handler (for support.html & delete-account.html)
+     4. Live API Form Submit Handler (for support.html & delete-account.html)
      ======================================================================== */
-  const forms = document.querySelectorAll('form');
+  const AMMOS_API_ENDPOINT = "/api/contact";
+  const managedForms = document.querySelectorAll('#support-form, #delete-account-form');
 
-  forms.forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+  managedForms.forEach((form) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : 'Submit';
 
+    const ensureConfirmationEl = () => {
       let confirmationEl = form.querySelector('.form-confirmation');
       if (!confirmationEl && form.parentElement) {
         confirmationEl = form.parentElement.querySelector('.form-confirmation');
       }
-
       if (!confirmationEl) {
         confirmationEl = document.createElement('div');
         confirmationEl.className = 'form-confirmation';
@@ -140,29 +141,134 @@ document.addEventListener('DOMContentLoaded', () => {
         confirmationEl.setAttribute('aria-live', 'polite');
         form.appendChild(confirmationEl);
       }
+      return confirmationEl;
+    };
 
-      // Apply CSS variable styling explicitly in addition to .form-confirmation class
-      confirmationEl.style.backgroundColor = 'var(--color-surface-mint)';
-      confirmationEl.style.borderColor = 'var(--color-primary)';
-      confirmationEl.style.color = 'var(--color-primary)';
+    const showSuccessBanner = (el, refId, isDeleteForm) => {
+      el.style.backgroundColor = 'var(--color-surface-mint)';
+      el.style.borderColor = 'var(--color-primary)';
+      el.style.color = 'var(--color-text-main)';
+      el.textContent = '';
 
-      const customMessage = form.getAttribute('data-success-message');
+      const titleStrong = document.createElement('strong');
+      titleStrong.style.color = 'var(--color-primary)';
+      titleStrong.textContent = `Request Received — Reference ID #${refId}`;
+
+      const bodyText = document.createElement('p');
+      bodyText.style.marginTop = '0.35rem';
+      bodyText.style.marginBottom = '0';
+      bodyText.style.fontSize = '0.92rem';
+      bodyText.style.color = 'var(--color-text-main)';
+      bodyText.textContent = isDeleteForm
+        ? 'Your AMMOS account & data deletion request has been logged. A confirmation email copy with your ticket Reference ID has been sent to your email address, and our team will process your request within 7 business days.'
+        : 'Thank you for contacting AMMOS Support at Blue Eye Luxury. A confirmation email copy with your ticket Reference ID has been sent to your inbox, and our team will reply within 24 hours.';
+
+      el.appendChild(titleStrong);
+      el.appendChild(bodyText);
+      el.classList.add('is-visible');
+    };
+
+    const showErrorBanner = (el, errorMessage, includeMailtoFallback = true) => {
+      el.style.backgroundColor = 'var(--color-bg-gray)';
+      el.style.borderColor = 'var(--color-text-main)';
+      el.style.color = 'var(--color-text-main)';
+      el.textContent = '';
+
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = errorMessage + (includeMailtoFallback ? ' You can also reach us directly at ' : '');
+      el.appendChild(msgSpan);
+
+      if (includeMailtoFallback) {
+        const mailLink = document.createElement('a');
+        mailLink.href = 'mailto:support@ammosapp.com';
+        mailLink.textContent = 'support@ammosapp.com';
+        mailLink.style.fontWeight = '700';
+        mailLink.style.textDecoration = 'underline';
+        el.appendChild(mailLink);
+        el.appendChild(document.createTextNode('.'));
+      }
+
+      el.classList.add('is-visible');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const confirmationEl = ensureConfirmationEl();
+      const formData = new FormData(form);
+      const turnstileToken = String(formData.get('cf-turnstile-response') || '').trim();
+
+      if (!turnstileToken) {
+        showErrorBanner(
+          confirmationEl,
+          'Please complete the Cloudflare security check above before submitting.',
+          false
+        );
+        return;
+      }
+
       const isDeleteForm =
         form.id === 'delete-account-form' ||
         form.classList.contains('delete-account-form');
 
-      if (customMessage) {
-        confirmationEl.textContent = customMessage;
-      } else if (isDeleteForm) {
-        confirmationEl.textContent =
-          'Your AMMOS account deletion request has been received by Blue Eye Luxury. Our privacy team will verify your request and permanently erase your account data within 30 days.';
-      } else {
-        confirmationEl.textContent =
-          'Thank you for contacting AMMOS Support at Blue Eye Luxury. Your message has been received and our team will respond to your email shortly.';
+      const payload = {
+        formType: isDeleteForm ? 'deletion' : 'support',
+        turnstileToken,
+        name: String(formData.get('full_name') || formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        role: String(formData.get('role') || '').trim(),
+        topic: String(formData.get('topic') || '').trim(),
+        message: String(formData.get('message') || '').trim(),
+        deletion_type: String(formData.get('deletion_type') || '').trim(),
+        notes: String(formData.get('notes') || formData.get('note') || '').trim(),
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
 
-      confirmationEl.classList.add('is-visible');
-      form.reset();
+      try {
+        const response = await fetch(AMMOS_API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok && data && data.ok) {
+          form.reset();
+          if (window.turnstile) {
+            window.turnstile.reset();
+          }
+          showSuccessBanner(confirmationEl, data.refId || 'AM-000000', isDeleteForm);
+        } else {
+          if (window.turnstile) {
+            window.turnstile.reset();
+          }
+          const serverError =
+            (data && data.error) ||
+            'We could not submit your request right now.';
+          showErrorBanner(confirmationEl, serverError, true);
+        }
+      } catch {
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+        showErrorBanner(
+          confirmationEl,
+          'A network error occurred while sending your request.',
+          true
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
+      }
     });
   });
 });

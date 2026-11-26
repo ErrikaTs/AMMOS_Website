@@ -8,9 +8,10 @@
     name="description"
     content="Official App Support and Help Center for AMMOS by Blue Eye Luxury. Contact our support team at support@ammosyachting.com or browse Frequently Asked Questions for Captains and Crew."
   />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <!-- ====================================================================
@@ -19,11 +20,7 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
-        <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-        <span class="brand-text-group">
-          <span class="brand-wordmark">AMMOS</span>
-          <span class="brand-sub-badge">by Blue Eye Luxury</span>
-        </span>
+        <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
       </a>
 
       <button
@@ -41,11 +38,7 @@
       <nav id="primary-nav-menu" class="nav-menu" aria-label="Primary Navigation">
         <div class="nav-drawer-header">
           <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
-            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-            <span class="brand-text-group">
-              <span class="brand-wordmark">AMMOS</span>
-              <span class="brand-sub-badge">by Blue Eye Luxury</span>
-            </span>
+            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
           </a>
         </div>
         <ul class="nav-links">
@@ -164,6 +157,10 @@
                   placeholder="Describe how our team can help you..."
                   required
                 ></textarea>
+              </div>
+
+              <div class="turnstile-slot">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUT5qxZIvfYIYna" data-theme="light"></div>
               </div>
 
               <button type="submit" class="btn btn-primary btn-full">
@@ -349,7 +346,7 @@
             </button>
             <div class="faq-answer">
               <ul class="faq-bullet-list">
-                <li>• Free ($0): 1 yacht, 1 job listing per month, Standard search &amp; alert priority, plus full crew profile and chat on match.</li>
+                <li>• Free ($0): 1 yacht, 1 job listing per month, Standard search &amp; alert priority.</li>
                 <li>• Pro ($49/mo or $490/yr): 1 yacht, Unlimited listings, 3 Urgent listings per month, Unlimited crew invites, and High priority.</li>
                 <li>• Premium ($149/mo or $1490/yr): Unlimited yachts, Unlimited listings, Unlimited Urgent listings, Unlimited crew invites, and Top (1st) priority.</li>
               </ul>
@@ -400,22 +397,6 @@
             <div class="faq-answer">
               <p>
                 Yes. New Captains subscribing to Pro or Premium for the first time receive a 30-day free trial (available once per account lifetime). You can explore all plan features free for 30 days, and you will only be billed if you choose to keep your subscription active after the 30-day trial period ends.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>How does Yearly billing ("2 months free") work?</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                When you choose Yearly (2 months free), you are billed once per year at a discounted annual rate equal to 10 months instead of 12, giving you 2 full months free every year compared to monthly billing.
               </p>
             </div>
           </div>
@@ -514,9 +495,9 @@
                 In compliance with Apple App Store and Google Play Data Safety standards, AMMOS collects only the data necessary to operate the recruitment platform:
               </p>
               <ul class="faq-bullet-list">
-                <li>• Account &amp; Contact Info: Name, email, phone number, and authentication credentials to create and secure your account.</li>
-                <li>• Professional Profile &amp; Yacht Data: Role, sea-time experience, certificates, CV documents, profile photos, and yacht specifications to match Captains and Crew.</li>
-                <li>• Location Data: Approximate or precise location (when permitted) to display nearby jobs and deliver 150 km Urgent job alerts.</li>
+                <li>• Account &amp; Contact Info: Name, email, and authentication credentials to create and secure your account.</li>
+                <li>• Professional Profile &amp; Yacht Data: Role, phone number, sea-time experience, certificates, CV documents, profile photos, and yacht specifications to match Captains and Crew.</li>
+                <li>• Location Data: Approximate location to display nearby jobs and deliver 150 km Urgent job alerts.</li>
                 <li>• In-App Communications: Job applications, crew invites, and chat messages between matched users.</li>
                 <li>• Subscription &amp; Device Identifiers: Purchase status (via Apple/Google) and push notification tokens to deliver real-time alerts.</li>
               </ul>
@@ -553,14 +534,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <a href="index.html" class="brand-link">
-            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS Logo" class="brand-logo-img" /></span>
-            <span class="brand-text-group">
-              <span class="brand-wordmark">AMMOS</span>
-              <span class="brand-sub-badge">by Blue Eye Luxury</span>
-            </span>
+          <a href="index.html" class="brand-link" aria-label="AMMOS by Blue Eye Luxury Home">
+            <span class="brand-logo-slot"><img src="assets/logo.png" alt="AMMOS by Blue Eye Luxury" class="brand-logo-img" /></span>
           </a>
-          <p class="footer-tagline">AMMOS &mdash; A product of Blue Eye Luxury.</p>
+          <p class="footer-tagline">A product of Blue Eye Luxury</p>
           <p class="footer-contact">
             Contact: <a href="mailto:support@ammosyachting.com">support@ammosyachting.com</a>
           </p>
