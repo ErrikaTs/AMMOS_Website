@@ -315,8 +315,7 @@ export async function onRequestPost(context) {
             </tbody>
           </table>
           <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#475569;">
-            Reply directly to this email to respond to <strong>${safeEmail}</strong>.<br />
-            BlueEye Luxury LLC &middot; 1504 Bay Rd, Miami Beach, FL 33139, USA
+            Reply directly to this email to respond to <strong>${safeEmail}</strong>.
           </p>
         </div>
       </div>
@@ -368,7 +367,6 @@ export async function onRequestPost(context) {
           <p style="margin:0;font-size:12px;line-height:1.65;color:#475569;">
             Warm regards,<br />
             <strong style="color:#0F172A;">AMMOS YACHT CREW Support &middot; BlueEye Luxury LLC</strong><br />
-            1504 Bay Rd, Miami Beach, FL 33139, USA<br />
             <a href="mailto:support@ammosapp.com" style="color:#0F8A79;text-decoration:none;">support@ammosapp.com</a> &middot; <a href="https://ammosapp.com" style="color:#0F8A79;text-decoration:none;">ammosapp.com</a>
           </p>
         </div>
