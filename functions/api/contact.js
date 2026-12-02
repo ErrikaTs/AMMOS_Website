@@ -305,7 +305,7 @@ export async function onRequestPost(context) {
     <body style="margin:0;padding:24px;background-color:#F2F4F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
       <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
         <div style="background:#0F8A79;padding:20px 24px;color:#FFFFFF;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">AMMOS by Blue Eye Luxury</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">AMMOS YACHT CREW by BlueEye Luxury LLC</div>
           <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;">${safeFormType} (#${safeRefId})</h1>
         </div>
         <div style="padding:24px;">
@@ -314,8 +314,9 @@ export async function onRequestPost(context) {
               ${tableRowsHtml}
             </tbody>
           </table>
-          <p style="margin:18px 0 0;font-size:12px;color:#475569;">
-            Reply directly to this email to respond to <strong>${safeEmail}</strong>.
+          <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#475569;">
+            Reply directly to this email to respond to <strong>${safeEmail}</strong>.<br />
+            BlueEye Luxury LLC &middot; 1504 Bay Rd, Miami Beach, FL 33139, USA
           </p>
         </div>
       </div>
@@ -328,7 +329,7 @@ export async function onRequestPost(context) {
     formType === 'deletion'
       ? `
         <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
-          Thank you for contacting <strong>AMMOS by Blue Eye Luxury</strong>. We have received your official <strong>Account &amp; Data Deletion Request</strong> (${safeDeletionType}) for the account associated with <strong>${safeEmail}</strong>.
+          Thank you for contacting <strong>AMMOS YACHT CREW by BlueEye Luxury LLC</strong>. We have received your official <strong>Account &amp; Data Deletion Request</strong> (${safeDeletionType}) for the account associated with <strong>${safeEmail}</strong>.
         </p>
         <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
           Our Data Protection &amp; Support team will verify and permanently process your deletion request within <strong>7 business days</strong> (excluding only transaction records required to be retained by applicable tax laws).
@@ -336,7 +337,7 @@ export async function onRequestPost(context) {
       `
       : `
         <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
-          Thank you for reaching out to <strong>AMMOS by Blue Eye Luxury</strong> regarding <strong>${safeTopic}</strong>. Your inquiry has been logged and assigned to our maritime support desk.
+          Thank you for reaching out to <strong>AMMOS YACHT CREW by BlueEye Luxury LLC</strong> regarding <strong>${safeTopic}</strong>. Your inquiry has been logged and assigned to our maritime support desk.
         </p>
         <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
           A member of our team will review your message and reply within <strong>24 hours</strong>.
@@ -349,7 +350,7 @@ export async function onRequestPost(context) {
     <body style="margin:0;padding:24px;background-color:#F2F4F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
       <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
         <div style="background:#0F8A79;padding:24px;color:#FFFFFF;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">AMMOS &middot; Blue Eye Luxury</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">AMMOS YACHT CREW &middot; BlueEye Luxury LLC</div>
           <h1 style="margin:6px 0 0;font-size:22px;font-weight:800;">We Received Your Request</h1>
         </div>
         <div style="padding:28px 24px;">
@@ -364,10 +365,11 @@ export async function onRequestPost(context) {
             If you would like to add any additional information, you can reply directly to this email or write to us at <a href="mailto:support@ammosapp.com" style="color:#0F8A79;font-weight:600;text-decoration:none;">support@ammosapp.com</a> quoting Reference ID <strong>#${safeRefId}</strong>.
           </p>
           <hr style="border:none;border-top:1px solid #E2E8F0;margin:24px 0;" />
-          <p style="margin:0;font-size:12px;color:#475569;">
+          <p style="margin:0;font-size:12px;line-height:1.65;color:#475569;">
             Warm regards,<br />
-            <strong style="color:#0F172A;">AMMOS Support Team &middot; Blue Eye Luxury</strong><br />
-            <a href="https://ammosapp.com" style="color:#0F8A79;text-decoration:none;">ammosapp.com</a>
+            <strong style="color:#0F172A;">AMMOS YACHT CREW Support &middot; BlueEye Luxury LLC</strong><br />
+            1504 Bay Rd, Miami Beach, FL 33139, USA<br />
+            <a href="mailto:support@ammosapp.com" style="color:#0F8A79;text-decoration:none;">support@ammosapp.com</a> &middot; <a href="https://ammosapp.com" style="color:#0F8A79;text-decoration:none;">ammosapp.com</a>
           </p>
         </div>
       </div>
@@ -384,7 +386,7 @@ export async function onRequestPost(context) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'AMMOS Website <noreply@mail.ammosapp.com>',
+        from: 'AMMOS YACHT CREW <noreply@mail.ammosapp.com>',
         to: ['support@ammosapp.com'],
         reply_to: email,
         subject: adminSubject,
@@ -416,7 +418,7 @@ export async function onRequestPost(context) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'AMMOS Support <noreply@mail.ammosapp.com>',
+        from: 'AMMOS YACHT CREW Support <noreply@mail.ammosapp.com>',
         to: [email],
         reply_to: 'support@ammosapp.com',
         subject: `We received your AMMOS request (#${refId})`,

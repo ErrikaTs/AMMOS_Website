@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AMMOS by Blue Eye Luxury — Global Design System & Stylesheet
+   AMMOS YACHT CREW by BlueEye Luxury LLC — Global Design System & Stylesheet
    Step W1: One-Click Color System (:root), Responsive Layout & Components
    ========================================================================== */
 
@@ -215,10 +215,13 @@ p {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
   color: var(--color-text-main);
   text-decoration: none;
   flex-shrink: 0;
+  line-height: 0;
 }
 
 .brand-link:hover {
@@ -229,23 +232,28 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
+  padding: 0;
+  margin: 0;
   flex-shrink: 0;
   line-height: 0;
 }
 
 .brand-logo-img {
-  height: 60px;
+  height: 44px;
   width: auto;
-  max-width: 260px;
+  max-width: 220px;
   object-fit: contain;
+  object-position: left center;
   display: block;
 }
 
 .site-footer .brand-logo-img {
-  height: 62px;
+  height: 48px;
   width: auto;
-  max-width: 260px;
+  max-width: 230px;
   object-fit: contain;
+  object-position: left center;
+  margin-bottom: 12px;
 }
 
 .nav-drawer-header {
@@ -1300,7 +1308,7 @@ p {
 }
 
 .footer-tagline {
-  margin-top: 0.65rem;
+  margin-top: 0;
   font-size: 0.925rem;
   color: var(--color-text-muted);
 }
@@ -1452,8 +1460,8 @@ p {
 
 @media (max-width: 479px) {
   .brand-logo-img {
-    height: 46px;
-    max-width: 195px;
+    height: 36px;
+    max-width: 175px;
   }
 }
 

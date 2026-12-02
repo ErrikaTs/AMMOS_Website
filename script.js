@@ -1,9 +1,9 @@
 /**
- * AMMOS by Blue Eye Luxury — Interactive UI Script (Step W1)
+ * AMMOS YACHT CREW by BlueEye Luxury LLC — Interactive UI Script
  * - Mobile hamburger navigation drawer open/close toggle
  * - Interactive "For Captains" vs "For Crew" role tab switcher & highlighter
  * - FAQ accordion expand/collapse handler (for support.html)
- * - Mock form submission handler (for support.html & delete-account.html)
+ * - Live API form submission handler (for support.html & delete-account.html)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bodyText.style.fontSize = '0.92rem';
       bodyText.style.color = 'var(--color-text-main)';
       bodyText.textContent = isDeleteForm
-        ? 'Your AMMOS account & data deletion request has been logged. A confirmation email copy with your ticket Reference ID has been sent to your email address, and our team will process your request within 7 business days.'
-        : 'Thank you for contacting AMMOS Support at Blue Eye Luxury. A confirmation email copy with your ticket Reference ID has been sent to your inbox, and our team will reply within 24 hours.';
+        ? 'Your AMMOS YACHT CREW account & data deletion request has been logged by BlueEye Luxury LLC. A confirmation email copy with your ticket Reference ID has been sent to your email address, and our team will process your request within 7 business days.'
+        : 'Thank you for contacting AMMOS YACHT CREW Support at BlueEye Luxury LLC. A confirmation email copy with your ticket Reference ID has been sent to your inbox, and our team will reply within 24 hours.';
 
       el.appendChild(titleStrong);
       el.appendChild(bodyText);

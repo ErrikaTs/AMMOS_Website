@@ -228,7 +228,7 @@ export async function onRequestPost(context) {
     <body style="margin:0;padding:24px;background-color:#F2F4F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
       <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
         <div style="background:#0F8A79;padding:20px 24px;color:#FFFFFF;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">AMMOS Mobile App &middot; Verified User</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">AMMOS YACHT CREW &middot; Verified User</div>
           <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;">In-App Support (#${safeRefId})</h1>
         </div>
         <div style="padding:24px;">
@@ -284,13 +284,13 @@ export async function onRequestPost(context) {
     <body style="margin:0;padding:24px;background-color:#F2F4F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
       <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
         <div style="background:#0F8A79;padding:24px;color:#FFFFFF;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">AMMOS &middot; Blue Eye Luxury</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">AMMOS YACHT CREW &middot; BlueEye Luxury LLC</div>
           <h1 style="margin:6px 0 0;font-size:22px;font-weight:800;">We Received Your Message</h1>
         </div>
         <div style="padding:28px 24px;">
           <p style="margin:0 0 16px;font-size:16px;font-weight:700;color:#0F172A;">${greetingName}</p>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
-            Thank you for contacting <strong>AMMOS by Blue Eye Luxury</strong> regarding <strong>${safeSubject}</strong>. Your support request has been logged and assigned to our maritime support desk.
+            Thank you for contacting <strong>AMMOS YACHT CREW by BlueEye Luxury LLC</strong> regarding <strong>${safeSubject}</strong>. Your support request has been logged and assigned to our maritime support desk.
           </p>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#475569;">
             A member of our team will review your message and reply within <strong>24 hours</strong>.
@@ -304,10 +304,11 @@ export async function onRequestPost(context) {
             If you would like to add anything else, simply reply to this email quoting Reference ID <strong>#${safeRefId}</strong>.
           </p>
           <hr style="border:none;border-top:1px solid #E2E8F0;margin:24px 0;" />
-          <p style="margin:0;font-size:12px;color:#475569;">
+          <p style="margin:0;font-size:12px;line-height:1.65;color:#475569;">
             Warm regards,<br />
-            <strong style="color:#0F172A;">AMMOS Support Team &middot; Blue Eye Luxury</strong><br />
-            <a href="https://ammosapp.com" style="color:#0F8A79;text-decoration:none;">ammosapp.com</a>
+            <strong style="color:#0F172A;">AMMOS YACHT CREW Support &middot; BlueEye Luxury LLC</strong><br />
+            1504 Bay Rd, Miami Beach, FL 33139, USA<br />
+            <a href="mailto:support@ammosapp.com" style="color:#0F8A79;text-decoration:none;">support@ammosapp.com</a> &middot; <a href="https://ammosapp.com" style="color:#0F8A79;text-decoration:none;">ammosapp.com</a>
           </p>
         </div>
       </div>
@@ -324,7 +325,7 @@ export async function onRequestPost(context) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'AMMOS App <noreply@mail.ammosapp.com>',
+        from: 'AMMOS YACHT CREW App <noreply@mail.ammosapp.com>',
         to: ['support@ammosapp.com'],
         reply_to: verifiedUser.email,
         subject: `[AMMOS App #${refId}] ${subject}`,
@@ -348,7 +349,7 @@ export async function onRequestPost(context) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'AMMOS Support <noreply@mail.ammosapp.com>',
+        from: 'AMMOS YACHT CREW Support <noreply@mail.ammosapp.com>',
         to: [verifiedUser.email],
         reply_to: 'support@ammosapp.com',
         subject: `We received your AMMOS support request (#${refId})`,
